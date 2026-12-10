@@ -12,7 +12,7 @@ function chooser(candidates,selected=[],title='Ποιοι μαθητές συμ�
   const shade=document.createElement('div');shade.style.cssText='position:fixed;inset:0;z-index:100000;background:#10243dcc;display:grid;place-items:center;padding:18px';
   const panel=document.createElement('div');panel.style.cssText='background:white;color:#173b66;border-radius:18px;padding:22px;width:min(440px,100%);max-height:85vh;overflow:auto;font:16px system-ui;box-shadow:0 20px 60px #0005';shade.append(panel);
   const h=document.createElement('h2');h.textContent=title;h.style.margin='0 0 8px';panel.append(h);
-  const p=document.createElement('p');p.textContent='Επίλεξε τους μαθητές που παίζουν τώρα σε αυτόν τον υπολογιστή. Η πρόοδος θα αποθηκεύεται χωριστά.';panel.append(p);
+  const p=document.createElement('p');p.textContent='Επίλεξε τους μαθητές που κάθονται σε αυτόν τον υπολογιστή. Δεν χρειάζεται έναρξη μαθήματος. Η πρόοδος αποθηκεύεται χωριστά.';panel.append(p);
   const checks=[];
   for(const s of candidates){const label=document.createElement('label');label.style.cssText='display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #dce6f1;border-radius:10px;margin:7px 0';const input=document.createElement('input');input.type='checkbox';input.checked=selected.includes(s.uid);input.style.cssText='width:20px;height:20px';const span=document.createElement('span');span.textContent=s.name;label.append(input,span);panel.append(label);checks.push([s,input]);}
   const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px;justify-content:flex-end;margin-top:16px';const cancel=document.createElement('button');cancel.textContent='Ακύρωση';const ok=document.createElement('button');ok.textContent='Συνέχεια';ok.style.cssText='background:#2563eb;color:white;border:0;border-radius:9px;padding:10px 16px';cancel.style.cssText='padding:10px 16px';actions.append(cancel,ok);panel.append(actions);
@@ -27,7 +27,7 @@ export async function connect(appId,onEnd){
  const db=getFirestore(app),deviceSnap=await getDocFromServer(doc(db,'devices',device.uid));
  if(!deviceSnap.exists()||deviceSnap.data().active!==true)throw Error('Η εξουσιοδότηση αυτού του υπολογιστή έχει ανακληθεί.');
  const pc=deviceSnap.data().pc,lessonSnap=await getDocFromServer(doc(db,'smart','lesson')),lesson=lessonSnap.data();
- if(!lessonSnap.exists()||!lesson?.active)throw Error('Δεν υπάρχει ενεργό μάθημα. Ζήτησε από τον εκπαιδευτικό να ξεκινήσει το μάθημα.');
+ if(!lessonSnap.exists()||!lesson?.active)throw Error('Δεν βρέθηκε ο αυτόματος κατάλογος θέσεων. Άνοιξε την Computer Academy στον υπολογιστή και ενημέρωσε τον εκπαιδευτικό.');
  const roster=(lesson.roster||[]).filter(s=>s.pc===pc&&typeof s.uid==='string');
  if(!roster.length)throw Error('Δεν έχουν οριστεί μαθητές για τον Η/Υ '+pc+'. Έλεγξε τις θέσεις στο Lab Manager.');
  const appSnap=await getDocFromServer(doc(db,'apps',appId));if(!appSnap.exists()||appSnap.data().active!==true)throw Error('Η εφαρμογή δεν είναι ενεργή.');
