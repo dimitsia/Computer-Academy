@@ -6,6 +6,7 @@ const config={apiKey:'AIzaSyDH1MqXvQ1nLOLI0bsQ4A0AgV6fYnc6mhM',authDomain:'compu
 const appFor=name=>getApps().find(a=>a.name===name)||initializeApp(config,name);
 const clone=x=>x?JSON.parse(JSON.stringify(x)):{};
 const completedOf=s=>new Set(Array.isArray(s?.completed)?s.completed.filter(Number.isInteger):[]);
+const withTimeout=(promise,label,ms=12000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Καθυστέρηση στο βήμα: '+label+'. Έλεγξε σύνδεση internet και Firebase Rules.')),ms))]);
 
 function chooser(candidates,selected=[],title='Ποιοι μαθητές συμμετέχουν;'){
  return new Promise(resolve=>{
@@ -22,15 +23,15 @@ function chooser(candidates,selected=[],title='Ποιοι μαθητές συμ�
 
 export async function connect(appId,onEnd){
  if(appId!=='code-heroes')throw Error('Η κοινή συνεδρία είναι διαθέσιμη προς το παρόν μόνο στο Code Heroes.');
- const app=appFor('lab-device'),auth=getAuth(app);await auth.authStateReady();const device=auth.currentUser;
+ const app=appFor('lab-device'),auth=getAuth(app);await withTimeout(auth.authStateReady(),'έλεγχος σύνδεσης συσκευής');const device=auth.currentUser;
  if(!device)throw Error('Ο υπολογιστής δεν έχει εξουσιοδοτηθεί. Επίστρεψε στην Computer Academy.');
- const db=getFirestore(app),deviceSnap=await getDocFromServer(doc(db,'devices',device.uid));
+ const db=getFirestore(app);let stage='έλεγχος εξουσιοδότησης Η/Υ';const deviceSnap=await withTimeout(getDocFromServer(doc(db,'devices',device.uid)),stage);
  if(!deviceSnap.exists()||deviceSnap.data().active!==true)throw Error('Η εξουσιοδότηση αυτού του υπολογιστή έχει ανακληθεί.');
- const pc=deviceSnap.data().pc,lessonSnap=await getDocFromServer(doc(db,'smart','lesson')),lesson=lessonSnap.data();
+ const pc=deviceSnap.data().pc;stage='φόρτωση αυτόματου καταλόγου θέσεων';const lessonSnap=await withTimeout(getDocFromServer(doc(db,'smart','lesson')),stage),lesson=lessonSnap.data();
  if(!lessonSnap.exists()||!lesson?.active)throw Error('Δεν βρέθηκε ο αυτόματος κατάλογος θέσεων. Άνοιξε την Computer Academy στον υπολογιστή και ενημέρωσε τον εκπαιδευτικό.');
  const roster=(lesson.roster||[]).filter(s=>s.pc===pc&&typeof s.uid==='string');
  if(!roster.length)throw Error('Δεν έχουν οριστεί μαθητές για τον Η/Υ '+pc+'. Έλεγξε τις θέσεις στο Lab Manager.');
- const appSnap=await getDocFromServer(doc(db,'apps',appId));if(!appSnap.exists()||appSnap.data().active!==true)throw Error('Η εφαρμογή δεν είναι ενεργή.');
+ stage='έλεγχος πρόσβασης στο Code Heroes';const appSnap=await withTimeout(getDocFromServer(doc(db,'apps',appId)),stage);if(!appSnap.exists()||appSnap.data().active!==true)throw Error('Η εφαρμογή δεν είναι ενεργή.');
  const candidates=[];
  for(const r of roster){if(typeof r.class==='string'&&appSnap.data().classes?.includes(r.class))candidates.push({uid:r.uid,name:r.name||'Μαθητής'});}
  if(!candidates.length)throw Error('Κανένας από τους μαθητές σε αυτόν τον Η/Υ δεν έχει πρόσβαση στο Code Heroes.');
@@ -46,7 +47,7 @@ export async function connect(appId,onEnd){
  let firstState=null;
  try{
   for(let i=0;i<selected.length;i++){
-   const snap=await getDocFromServer(progressRef(selected[i].uid));const state=clone(snap.data()?.state||null);
+   const snap=await withTimeout(getDocFromServer(progressRef(selected[i].uid)),'φόρτωση προόδου μαθητή '+selected[i].name);const state=clone(snap.data()?.state||null);
    if(i===0)firstState=state;
    participants.set(selected[i].uid,{student:selected[i],personal:state,joinedAt:new Set(completedOf(firstState))});
   }
