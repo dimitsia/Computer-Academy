@@ -48,8 +48,11 @@ export async function connect(appId,onEnd,onStatus=()=>{}){
  const candidates=[];
  for(const r of roster){if(typeof r.class==='string'&&appSnap.data().classes?.includes(r.class))candidates.push({uid:r.uid,name:r.name||'Μαθητής'});}
  if(!candidates.length)throw Error('Κανένας από τους μαθητές σε αυτόν τον Η/Υ δεν έχει πρόσβαση στο Code Heroes.');
- onStatus('5/6 · Επιλογή μαθητών…');
- let selected=await chooser(candidates,[], 'Ποιοι μαθητές παίζουν τώρα;');if(!selected?.length)throw Error('Επίλεξε τουλάχιστον έναν μαθητή για να ξεκινήσεις.');
+ onStatus('5/6 · Αυτόματη αναγνώριση μαθητών του υπολογιστή…');
+ // The device roster already contains only approved students assigned to this PC.
+ // Use all of them automatically; do not wait for a modal chooser.
+ const selected=candidates.slice();
+ if(!selected.length)throw Error('Δεν βρέθηκαν εγκεκριμένοι μαθητές για αυτόν τον υπολογιστή.');
  const sessionRef=doc(db,'onlineSessions',device.uid),progressRef=uid=>doc(db,'students',uid,'progress',appId);
  let participants=new Map(),ended=false,stopAuth=()=>{};
  async function loadParticipant(s,baseline){const snap=await waitFor(getDocFromServer(progressRef(s.uid)),'Φόρτωση προόδου μαθητή '+s.name);participants.set(s.uid,{student:s,personal:clone(snap.data()?.state||null),joinedAt:new Set(baseline)});}
