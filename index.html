@@ -48,6 +48,43 @@ main{max-width:1320px;padding:24px}
 .progressApp{padding:11px 0;border-top:1px solid #edf1f6}.progressAppTop{display:flex;justify-content:space-between;gap:10px;font-size:14px}.progressBar{height:8px;background:#e8eef6;border-radius:99px;overflow:hidden;margin-top:8px}.progressBar span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#16a34a);border-radius:99px}
 .progressEmpty{grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:16px;padding:24px;color:#64748b;text-align:center}
 @media(max-width:700px){.progressGrid{grid-template-columns:1fr}.progressSummary{grid-template-columns:1fr 1fr}.progressIntro{padding:18px}}
+
+/* v4.7.7 — visual refinement: registration, teacher access and security */
+.entry{max-width:1000px;padding:clamp(20px,4vw,38px);background:rgba(255,255,255,.96);box-shadow:0 16px 42px #173b6612}
+.entryPanel{max-width:900px;margin:0 auto;padding:clamp(18px,3vw,30px);border:1px solid #e1eaf4;border-radius:20px;background:linear-gradient(145deg,#fff,#f8fbff)}
+.entryPanel h2{font-size:clamp(23px,3vw,29px);color:#163454;letter-spacing:-.35px}
+.entryBack{border:1px solid #cbdced!important;border-radius:11px!important;padding:10px 15px!important;font-weight:600}
+#entry-new .registration{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:end}
+#entry-new .registration>label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:650;color:#294763;min-width:0}
+#entry-new .registration input,#entry-new .registration select{width:100%;min-height:48px;margin:0;padding:11px 13px;border:1px solid #cbd8e6;border-radius:11px;background:#fff;color:#17324e;transition:border-color .15s,box-shadow .15s}
+#entry-new .registration input:focus,#entry-new .registration select:focus,#entry-teacher input:focus{outline:none;border-color:#3979d4;box-shadow:0 0 0 4px #3979d420}
+#entry-new .registration button[type=submit]{grid-column:1/-1;justify-self:start;margin:4px 0 0;padding:13px 25px;border:0;border-radius:12px;background:linear-gradient(110deg,#2563eb,#347fe0);font-weight:700;box-shadow:0 6px 15px #2563eb30}
+#entry-new #regStatus{grid-column:1/-1;margin:0}
+#entry-new>.muted{margin:20px 0 0;padding:13px 15px;border-radius:12px;background:#eff6ff;color:#52677e;line-height:1.6}
+#entry-teacher #loginForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px}
+#entry-teacher #loginForm input{min-width:0;width:100%;margin:0;min-height:48px;border-radius:11px;padding:11px 13px}
+#entry-teacher #loginForm button{grid-column:1/-1;justify-self:start;padding:12px 26px;border:0;border-radius:11px;font-weight:700}
+.entryTeacher{border:1px solid #cbdced!important;border-radius:13px!important;padding:13px 22px!important;font-weight:700;box-shadow:0 4px 12px #173b660b;transition:background .15s,transform .15s}
+.entryTeacher:hover{background:#f1f6fc!important;transform:translateY(-1px)}
+.entryCredit{padding-top:8px}
+#home .settings34{position:relative;margin-top:22px;padding:0;border:1px solid #c8d9ed;border-radius:17px;background:linear-gradient(135deg,#f3f8ff,#fff);box-shadow:0 7px 22px #173b6610;overflow:hidden}
+#home .settings34>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:19px 22px;color:#173b66;font-size:18px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#e7f1ff,#f7faff);border-bottom:1px solid transparent;transition:background .15s}
+#home .settings34>summary::-webkit-details-marker{display:none}
+#home .settings34>summary::before{content:'⚙';display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:#d7e8ff;color:#245fbd;font-size:22px}
+#home .settings34>summary::after{content:'＋';margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#fff;color:#245fbd;font-size:20px;box-shadow:0 1px 5px #173b6612}
+#home .settings34[open]>summary{background:#eaf3ff;border-bottom-color:#d6e4f3}
+#home .settings34[open]>summary::after{content:'−'}
+#home .settings34>div[hidden]{display:block!important;padding:16px 20px 4px}
+#home .settings34>div[hidden] select{min-width:150px}
+#home .settings34>h3{margin:18px 20px 10px;padding-top:16px;border-top:1px solid #dce7f3;font-size:17px;color:#173b66}
+#home .settings34>label,#home .settings34>button,#home .settings34>#deviceList{margin-left:20px;margin-right:8px}
+#home .settings34>label{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #dbe6f2;border-radius:10px;background:#fff;font-weight:600}
+#home .settings34>#deviceList{padding:10px 0 18px;display:grid;gap:8px}
+#home .settings34>#deviceList:empty{display:none}
+#home .settings34 button{border-radius:9px;font-weight:650}
+#home .settings34 button.alt{background:#64778b}
+@media(max-width:650px){#entry-new .registration,#entry-teacher #loginForm{grid-template-columns:1fr}#entry-new .registration button[type=submit],#entry-new #regStatus,#entry-teacher #loginForm button{grid-column:1}#home .settings34>summary{padding:15px;font-size:16px}#home .settings34>h3{margin-left:14px;margin-right:14px}#home .settings34>label,#home .settings34>button,#home .settings34>#deviceList{margin-left:14px}}
+
 </style><header><strong>Computer Academy</strong><button id="logout" hidden>Έξοδος</button></header><main><p id="msg" role="status"></p><section id="login" class="entry"><div id="entryHome"><div class="entryHero"><span class="entryMark">🎓</span><h1>Computer Academy</h1><p>Το ψηφιακό μου εργαστήριο Πληροφορικής</p></div><div class="entryChoices"><button type="button" class="entryChoice student" data-entry="student"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M8 42v-5a16 16 0 0 1 32 0v5"/></svg><strong>Είμαι ήδη μαθητής</strong><span>Έχω λογαριασμό και θέλω να συνεχίσω.</span><span class="entryAction">Σύνδεση →</span></button><button type="button" class="entryChoice new" data-entry="new"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="14" r="8"/><path d="M4 42v-5a15 15 0 0 1 30 0v5M38 12v16M30 20h16"/></svg><strong>Είμαι νέος μαθητής</strong><span>Ζητώ τα στοιχεία σύνδεσης από τον εκπαιδευτικό.</span><span class="entryAction">Πληροφορίες →</span></button><button type="button" class="entryTeacher" data-entry="teacher"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 42 11v12c0 11-10 18-18 22C16 41 6 34 6 23V11zM15 24l6 6 12-13"/></svg> Είσοδος εκπαιδευτικού</button></div><p class="entryCredit">Δημιουργός: Τσιάλος Δημήτριος</p></div><div id="entry-student" class="entryPanel" hidden>
 <button type="button" class="entryBack" data-entry="home">← Κεντρικό μενού</button>
 <h2>Σύνδεση μαθητή</h2>
